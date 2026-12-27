@@ -1,10 +1,10 @@
-# XPWave
+# SubNav XP
 
 <p align="center">
-  <img src="xpwave_logo.png" alt="XPWave Logo" width="128" height="128" />
+  <img src="subnav_logo.png" alt="SubNav XP Logo" width="128" height="128" />
 </p>
 
-**XPWave** is a lightweight, native C99 Win32 desktop music streaming client for **[Navidrome](https://www.navidrome.org/)** (Subsonic API), built specifically for **Windows XP SP3 (32-bit)** and 2006-era hardware (tested for **Intel Core Duo T2250** and **1.5 GB RAM**), featuring a custom GDI interface modeled after **Windows Media Player 11**.
+**SubNav XP** is a lightweight, native C99 Win32 desktop music streaming client for **[Navidrome](https://www.navidrome.org/)** (Subsonic API), built specifically for **Windows XP SP3 (32-bit)** and 2006-era hardware (tested for **Intel Core Duo T2250** and **1.5 GB RAM**), featuring a custom GDI interface modeled after **Windows Media Player 11**.
 
 ---
 
@@ -12,20 +12,20 @@
 
 - **Windows Media Player 11 Aesthetic (Pure GDI, No GPU Overhead)**
   - **Now Playing view**: silky blue-cyan aurora wave stage, large album cover with glass reflection, track metadata.
-  - **Library view**: classic bright/ice-blue WMP 11 interior with breadcrumb navigation, instant search box, left navigation tree, **stacked CD-case Album Cover Grid** (asynchronous background loading), and virtual sortable track table (`LVS_OWNERDATA`).
-  - **Transport bar**: wave-shaped dark chrome bezel, glossy blue Play/Pause orb, vector icons (Shuffle, Repeat, Stop, Prev, Next, Mute), and **draggable Seek & Volume sliders** with live preview.
+  - **Library view**: dark-slate WMP 11 interior with breadcrumb navigation, dark search box, left navigation tree, **stacked CD-case Album Cover Grid** (asynchronous background loading), dark scrollbar, and virtual sortable track table (`LVS_OWNERDATA`).
+  - **Transport bar**: wave-shaped dark chrome bezel, glossy blue Play/Pause orb, vector icons (Shuffle, Repeat, Stop, Prev, Next, Mute), and **clickable/draggable Seek & Volume sliders** with live preview.
   - **Mini-Player & System Tray**: always-on-top compact floating bar + Windows XP tray icon menu.
 - **Native Windows XP Audio Engine**
-  - Direct **`winmm.dll` (`waveOutOpen`)** 16-bit PCM playback (`44100 Hz` / `48000 Hz` auto-fallback) paired with [`miniaudio`](https://github.com/mackron/miniaudio) (`MA_NO_DEVICE_IO` decoder-only mode for MP3, FLAC, WAV).
+  - Direct **`winmm.dll` (`waveOutOpen`)** 16-bit PCM playback (`44100 Hz` / `48000 Hz` / `22050 Hz` auto-fallback) paired with [`miniaudio`](https://github.com/mackron/miniaudio) (`MA_NO_DEVICE_IO` decoder-only mode for MP3, FLAC, WAV).
   - Configurable streaming ring buffer (`256 / 512 / 1024 KB`) + `512 KB` rewindable header lookback cache for progressive HTTP streaming.
-  - Optional server-side MP3 transcoding (`Original`, `128`, `192`, `320 kbps`) and `timeOffset` seeking.
+  - Optional server-side MP3 transcoding (`Original`, `128`, `192`, `320 kbps`) and smart seeking (`timeOffset` + automatic PCM fast-forward fallback if the server serves an unseeked raw stream).
 - **Subsonic / Navidrome API (`v1.16.1`)**
   - Salted MD5 token authentication (`t = md5(password + salt)`).
   - Supports `ping`, `getAlbumList2`, `getArtists`, `getArtist`, `getAlbum`, `getPlaylists`, `getPlaylist`, `search3`, `stream`, `getCoverArt`, and `scrobble` (Now Playing + automatic submission at 50% or 4 minutes).
 - **Low Footprint & Local Caching**
   - **~14–28 MB RAM** during active streaming, **< 3% CPU** on Core Duo T2250.
-  - Disk + 48-slot RAM LRU cover art cache (`%APPDATA%\XPWave\covers\`) with automatic size cap (`32 MB`) and TTL pruning (`7 days`), decoded via [`stb_image.h`](https://github.com/nothings/stb).
-  - Optional local credential persistence encrypted with Windows XP **DPAPI (`CryptProtectData`)** in `%APPDATA%\XPWave\config.ini`.
+  - Disk + 48-slot RAM LRU cover art cache (`%APPDATA%\SubNavXP\covers\`) with automatic size cap (`32 MB`) and TTL pruning (`7 days`), decoded via [`stb_image.h`](https://github.com/nothings/stb).
+  - Optional local credential persistence encrypted with Windows XP **DPAPI (`CryptProtectData`)** in `%APPDATA%\SubNavXP\config.ini`.
 - **Bilingual UI (English / Italiano)**
   - Auto-detects Windows XP UI language on first launch; switchable in real time from **Settings / Connessione**.
 
@@ -33,7 +33,7 @@
 
 ## HTTPS / TLS on Windows XP
 
-Windows XP SP3's built-in SChannel stack only supports up to **TLS 1.0** and fails handshakes against modern HTTPS (TLS 1.2 / 1.3) reverse proxies. XPWave detects `https://` URLs and provides clear guidance:
+Windows XP SP3's built-in SChannel stack only supports up to **TLS 1.0** and fails handshakes against modern HTTPS (TLS 1.2 / 1.3) reverse proxies. SubNav XP detects `https://` URLs and provides clear guidance:
 
 1. **LAN HTTP (Recommended on trusted local networks)**:  
    Connect directly to your Navidrome instance over HTTP (e.g. `http://192.168.1.10:4533`).
@@ -45,13 +45,14 @@ Windows XP SP3's built-in SChannel stack only supports up to **TLS 1.0** and fai
 ## Project Structure
 
 ```text
-xpwave/
+subnavxp/
 ├── Makefile                 # MinGW-w64 cross-compile Makefile (Windows XP x86)
 ├── build_tdm.bat            # One-click build script for TDM-GCC (32/64-bit)
-├── xpwave.rc                # Embeds icon & XP Common Controls v6 manifest
-├── xpwave.manifest          # Windows XP Visual Styles manifest
-├── xpwave.ico               # Multi-res 32-bit uncompressed DIB icon (48/32/16px)
-├── xpwave_logo.png          # 256x256 project logo
+├── convert_logo.ps1         # Converts source logo image into transparent PNG & XP ICO
+├── subnavxp.rc              # Embeds icon & XP Common Controls v6 manifest
+├── subnavxp.manifest        # Windows XP Visual Styles manifest
+├── subnav.ico               # Multi-res 32-bit uncompressed DIB icon (48/32/16px)
+├── subnav_logo.png          # 256x256 project logo
 ├── include/
 │   ├── miniaudio.h          # Single-header audio decoder (v0.11+)
 │   └── stb_image.h          # Single-header JPEG/PNG/BMP image decoder
@@ -68,5 +69,3 @@ xpwave/
     ├── ui_login.h / .c      # Server connection, transcoding, buffer & language dialog
     ├── ui_main.h / .c       # WMP 11 GDI interface, album grid, seek/volume, mini-player
     └── main.c               # WinMain entry point
-```
-
